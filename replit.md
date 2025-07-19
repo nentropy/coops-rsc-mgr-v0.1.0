@@ -1,0 +1,117 @@
+# Coopres MVP Resource Management System
+
+## Overview
+
+The Coopres MVP is a comprehensive resource management system built in Go that provides CRUD operations for computing resources (CPU, memory, storage, network), smart allocation scheduling with conflict detection, and LLM-powered system analysis. The system follows a single binary deployment approach with in-memory storage for the MVP phase, making it easy to deploy and run with minimal dependencies.
+
+## User Preferences
+
+Preferred communication style: Simple, everyday language.
+
+## Recent Changes (2025-07-19)
+
+✓ Fixed Go version compatibility (downgraded from 1.21 to 1.19 for environment support)
+✓ Resolved compilation errors in middleware and handlers
+✓ Updated server configuration to run on port 5000 (required for Replit)
+✓ Successfully deployed and tested complete resource management system
+✓ Verified all core functionality: health checks, CRUD operations, allocations, metrics
+✓ System is running and responding to all API endpoints correctly
+
+## System Architecture
+
+### Backend Architecture
+- **Language**: Go 1.21+
+- **Architecture Pattern**: Layered architecture with clear separation of concerns
+- **Deployment**: Single binary approach for easy deployment
+- **Storage**: In-memory storage for MVP (designed with repository pattern for easy database migration)
+- **API**: RESTful HTTP API with OpenAPI specification
+- **Observability**: Built-in Prometheus metrics, structured logging, and health checks
+
+### Key Design Decisions
+- **Single Binary**: Chosen for MVP simplicity and easy deployment without external dependencies
+- **In-Memory Storage**: Provides fast access and simplifies MVP deployment, with repository pattern allowing future database integration
+- **Layered Architecture**: Separates HTTP handlers, business logic services, and data storage for maintainability
+- **Middleware-Based**: Uses HTTP middleware for cross-cutting concerns like logging, metrics, and error handling
+
+## Key Components
+
+### Core Models (`internal/models/`)
+- **Resource Model**: Represents computing resources (CPU, memory, storage, network) with validation
+- **Allocation Model**: Handles resource allocation requests with time-based scheduling
+- **Validation**: Custom validators for resource constraints and business rules
+
+### HTTP Layer (`internal/handlers/`)
+- **Health Handler**: System health checks and readiness endpoints
+- **Resources Handler**: CRUD operations for resource management
+- **Allocations Handler**: Resource allocation and scheduling endpoints
+
+### Business Logic (`internal/services/`)
+- **Allocator Service**: Handles allocation logic, conflict detection, and priority management
+- **Analyzer Service**: LLM-powered system analysis using OpenAI API
+
+### Storage Layer (`internal/storage/`)
+- **Memory Storage**: In-memory implementation of repository interface
+- **Repository Interface**: Abstraction layer for future database integration
+
+### Infrastructure (`internal/middleware/`, `pkg/`)
+- **Logging Middleware**: Structured request/response logging
+- **Metrics Middleware**: Prometheus metrics collection
+- **Error Middleware**: Centralized error handling
+- **Logger Package**: Structured logging utilities
+- **Metrics Package**: Metrics collection and reporting
+- **Errors Package**: Custom error types and handling
+
+## Data Flow
+
+### Resource Management Flow
+1. HTTP request received by resource handler
+2. Input validation using model validators
+3. Business logic processing in services layer
+4. Data persistence through repository interface
+5. Response formatting and error handling via middleware
+
+### Allocation Scheduling Flow
+1. Allocation request received and validated
+2. Conflict detection against existing allocations
+3. Priority-based scheduling decisions
+4. Time window validation (15 minutes to 24 hours duration)
+5. State management (Pending → Active → Completed/Canceled)
+
+### LLM Analysis Flow
+1. System data collection from storage layer
+2. Data formatting for OpenAI API consumption
+3. Analysis request to OpenAI service
+4. Response processing and report generation
+5. Timestamped report storage in analysis directory
+
+## External Dependencies
+
+### Required Dependencies
+- **Go Standard Library**: HTTP server, JSON processing, time handling
+- **OpenAI API** (Optional): For LLM-powered system analysis features
+- **Prometheus Client**: Metrics collection and exposition
+
+### Optional Integrations
+- **OpenAI API Key**: Required only for analysis features, system functions without it
+- **External Monitoring**: Prometheus-compatible metrics endpoint available
+
+## Deployment Strategy
+
+### MVP Deployment
+- **Single Binary**: Compile to single executable for easy deployment
+- **Configuration**: YAML-based configuration with local overrides
+- **Container Support**: Dockerfile provided for containerized deployment
+- **Build Scripts**: Automated build and run scripts for development
+
+### Observability
+- **Health Checks**: Built-in health and readiness endpoints
+- **Metrics**: Prometheus metrics exposed at `/metrics` endpoint
+- **Logging**: Structured JSON logging with trace ID support
+- **Error Handling**: Comprehensive error handling with proper HTTP status codes
+
+### Scaling Considerations
+- **Repository Pattern**: Enables future migration from in-memory to persistent database
+- **Stateless Design**: HTTP handlers are stateless, enabling horizontal scaling
+- **Configuration Management**: Environment-based configuration for different deployment environments
+
+The system is designed to be a functional MVP that can handle real resource management scenarios while providing a solid foundation for future enhancements like persistent storage, authentication, and advanced scheduling algorithms.

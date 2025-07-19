@@ -1,0 +1,720 @@
+openapi: 3.0.3
+info:
+  title: Coopres MVP - Resource Management System
+  description: |
+    A comprehensive resource management system with allocation scheduling, 
+    LLM-powered analysis, and observability features.
+    
+    Features:
+    - Resource CRUD operations with validation
+    - Time-based resource allocation scheduling
+    - Conflict detection and availability checking
+    - LLM-powered system analysis using OpenAI
+    - Comprehensive observability with Prometheus metrics
+    - Structured error handling with trace IDs
+  version: 1.0.0
+  contact:
+    name: Coopres Team
+    email: support@coopres.com
+  license:
+    name: MIT
+    url: https://opensource.org/licenses/MIT
+
+servers:
+  - url: http://localhost:8000
+    description: Local development server
+  - url: https://api.coopres.com
+    description: Production server
+
+paths:
+  /health:
+    get:
+      summary: Basic health check
+      description: Returns basic health status of the service
+      operationId: getHealth
+      tags:
+        - Health
+      responses:
+        '200':
+          description: Service is healthy
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthResponse'
+
+  /health/ready:
+    get:
+      summary: Readiness check
+      description: Returns detailed readiness status with component checks
+      operationId: getReadiness
+      tags:
+        - Health
+      responses:
+        '200':
+          description: Service is ready
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReadinessResponse'
+        '503':
+          description: Service is not ready
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReadinessResponse'
+
+  /metrics:
+    get:
+      summary: Prometheus metrics
+      description: Returns Prometheus metrics for monitoring
+      operationId: getMetrics
+      tags:
+        - Monitoring
+      responses:
+        '200':
+          description: Prometheus metrics
+          content:
+            text/plain:
+              schema:
+                type: string
+
+  /api/v1/resources:
+    get:
+      summary: List resources
+      description: Retrieve a list of resources with optional filtering and pagination
+      operationId: listResources
+      tags:
+        - Resources
+      parameters:
+        - name: limit
+          in: query
+          description: Maximum number of resources to return
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 50
+        - name: offset
+          in: query
+          description: Number of resources to skip
+          required: false
+          schema:
+            type: integer
+            minimum: 0
+            default: 0
+        - name: type
+          in: query
+          description: Filter by resource type
+          required: false
+          schema:
+            $ref: '#/components/schemas/ResourceType'
+        - name: status
+          in: query
+          description: Filter by resource status
+          required: false
+          schema:
+            $ref: '#/components/schemas/ResourceStatus'
+      responses:
+        '200':
+          description: List of resources
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResourceListResponse'
+        '400':
+          description: Invalid request parameters
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+    post:
+      summary: Create resource
+      description: Create a new resource with validation
+      operationId: createResource
+      tags:
+        - Resources
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ResourceCreateRequest'
+      responses:
+        '201':
+          description: Resource created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Resource'
+        '400':
+          description: Invalid request data
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '409':
+          description: Resource already exists
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/v1/resources/{id}:
+    get:
+      summary: Get resource
+      description: Retrieve a specific resource by ID
+      operationId: getResource
+      tags:
+        - Resources
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Resource ID
+          schema:
+            type: string
+            pattern: '^[a-zA-Z0-9]{3,50}$'
+      responses:
+        '200':
+          description: Resource details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Resource'
+        '404':
+          description: Resource not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+    put:
+      summary: Update resource
+      description: Update an existing resource
+      operationId: updateResource
+      tags:
+        - Resources
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Resource ID
+          schema:
+            type: string
+            pattern: '^[a-zA-Z0-9]{3,50}$'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ResourceUpdateRequest'
+      responses:
+        '200':
+          description: Resource updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Resource'
+        '400':
+          description: Invalid request data
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Resource not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+    delete:
+      summary: Delete resource
+      description: Delete a resource (only if no active allocations)
+      operationId: deleteResource
+      tags:
+        - Resources
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Resource ID
+          schema:
+            type: string
+            pattern: '^[a-zA-Z0-9]{3,50}$'
+      responses:
+        '204':
+          description: Resource deleted successfully
+        '404':
+          description: Resource not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '409':
+          description: Resource has active allocations
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/v1/allocations:
+    get:
+      summary: List allocations
+      description: Retrieve a list of allocations with optional filtering
+      operationId: listAllocations
+      tags:
+        - Allocations
+      parameters:
+        - name: limit
+          in: query
+          description: Maximum number of allocations to return
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 50
+        - name: offset
+          in: query
+          description: Number of allocations to skip
+          required: false
+          schema:
+            type: integer
+            minimum: 0
+            default: 0
+        - name: status
+          in: query
+          description: Filter by allocation status
+          required: false
+          schema:
+            $ref: '#/components/schemas/AllocationStatus'
+        - name: resource_id
+          in: query
+          description: Filter by resource ID
+          required: false
+          schema:
+            type: string
+      responses:
+        '200':
+          description: List of allocations
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AllocationListResponse'
+
+    post:
+      summary: Create allocation
+      description: Create a new resource allocation with conflict detection
+      operationId: createAllocation
+      tags:
+        - Allocations
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AllocationRequest'
+      responses:
+        '201':
+          description: Allocation created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Allocation'
+        '400':
+          description: Invalid request data
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '409':
+          description: Allocation conflict detected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/v1/allocations/{id}:
+    get:
+      summary: Get allocation
+      description: Retrieve a specific allocation by ID
+      operationId: getAllocation
+      tags:
+        - Allocations
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Allocation ID
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Allocation details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Allocation'
+        '404':
+          description: Allocation not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/v1/allocations/{id}/release:
+    put:
+      summary: Release allocation
+      description: Release an active allocation and make the resource available
+      operationId: releaseAllocation
+      tags:
+        - Allocations
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Allocation ID
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Allocation released successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperationResponse'
+        '404':
+          description: Allocation not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '409':
+          description: Allocation already completed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/v1/analysis:
+    post:
+      summary: Trigger system analysis
+      description: Trigger LLM-powered system analysis
+      operationId: triggerAnalysis
+      tags:
+        - Analysis
+      responses:
+        '202':
+          description: Analysis triggered successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperationResponse'
+        '500':
+          description: Analysis service unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+components:
+  schemas:
+    Resource:
+      type: object
+      required:
+        - id
+        - name
+        - type
+        - capacity
+        - unit
+        - status
+        - created_at
+        - updated_at
+      properties:
+        id:
+          type: string
+          pattern: '^[a-zA-Z0-9]{3,50}$'
+          example: "cpu001"
+        name:
+          type: string
+          pattern: '^[a-z0-9]([a-z0-9\-]*[a-z0-9])?$'
+          minLength: 3
+          maxLength: 50
+          example: "primary-cpu-server"
+        type:
+          $ref: '#/components/schemas/ResourceType'
+        capacity:
+          type: number
+          minimum: 0.1
+          example: 16.0
+        unit:
+          type: string
+          example: "cores"
+        status:
+          $ref: '#/components/schemas/ResourceStatus'
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+
+    ResourceType:
+      type: string
+      enum: [cpu, memory, storage, network]
+      example: "cpu"
+
+    ResourceStatus:
+      type: string
+      enum: [available, allocated, maintenance]
+      example: "available"
+
+    ResourceCreateRequest:
+      type: object
+      required:
+        - id
+        - name
+        - type
+        - capacity
+        - unit
+      properties:
+        id:
+          type: string
+          pattern: '^[a-zA-Z0-9]{3,50}$'
+        name:
+          type: string
+          pattern: '^[a-z0-9]([a-z0-9\-]*[a-z0-9])?$'
+          minLength: 3
+          maxLength: 50
+        type:
+          $ref: '#/components/schemas/ResourceType'
+        capacity:
+          type: number
+          minimum: 0.1
+        unit:
+          type: string
+
+    ResourceUpdateRequest:
+      type: object
+      required:
+        - name
+        - capacity
+        - unit
+      properties:
+        name:
+          type: string
+          pattern: '^[a-z0-9]([a-z0-9\-]*[a-z0-9])?$'
+          minLength: 3
+          maxLength: 50
+        capacity:
+          type: number
+          minimum: 0.1
+        unit:
+          type: string
+
+    Allocation:
+      type: object
+      properties:
+        id:
+          type: string
+          example: "alloc-xyz123"
+        resource_id:
+          type: string
+          example: "cpu001"
+        amount:
+          type: number
+          minimum: 0.1
+          example: 4.0
+        start_time:
+          type: string
+          format: date-time
+        end_time:
+          type: string
+          format: date-time
+        priority:
+          type: integer
+          minimum: 1
+          maximum: 10
+          example: 5
+        status:
+          $ref: '#/components/schemas/AllocationStatus'
+        purpose:
+          type: string
+          maxLength: 500
+          example: "Machine learning training job"
+        allocated_by:
+          type: string
+          format: email
+          example: "user@example.com"
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+
+    AllocationRequest:
+      type: object
+      required:
+        - resource_id
+        - amount
+        - start_time
+        - end_time
+        - priority
+        - requested_by
+      properties:
+        resource_id:
+          type: string
+          example: "cpu001"
+        amount:
+          type: number
+          minimum: 0.1
+          example: 4.0
+        start_time:
+          type: string
+          format: date-time
+        end_time:
+          type: string
+          format: date-time
+        priority:
+          type: integer
+          minimum: 1
+          maximum: 10
+          example: 5
+        requested_by:
+          type: string
+          format: email
+          example: "user@example.com"
+        purpose:
+          type: string
+          maxLength: 500
+          example: "Machine learning training job"
+
+    AllocationStatus:
+      type: string
+      enum: [pending, active, completed, canceled]
+      example: "active"
+
+    ResourceListResponse:
+      type: object
+      properties:
+        resources:
+          type: array
+          items:
+            $ref: '#/components/schemas/Resource'
+        total:
+          type: integer
+          example: 25
+        limit:
+          type: integer
+          example: 50
+        offset:
+          type: integer
+          example: 0
+
+    AllocationListResponse:
+      type: object
+      properties:
+        allocations:
+          type: array
+          items:
+            $ref: '#/components/schemas/Allocation'
+        total:
+          type: integer
+          example: 10
+        limit:
+          type: integer
+          example: 50
+        offset:
+          type: integer
+          example: 0
+
+    HealthResponse:
+      type: object
+      properties:
+        status:
+          type: string
+          example: "healthy"
+        timestamp:
+          type: string
+          format: date-time
+        uptime:
+          type: string
+          example: "2h30m45s"
+        version:
+          type: string
+          example: "1.0.0"
+
+    ReadinessResponse:
+      type: object
+      properties:
+        status:
+          type: string
+          example: "ready"
+        timestamp:
+          type: string
+          format: date-time
+        uptime:
+          type: string
+          example: "2h30m45s"
+        checks:
+          type: object
+          additionalProperties:
+            type: string
+          example:
+            storage: "ok"
+            memory: "ok"
+
+    OperationResponse:
+      type: object
+      properties:
+        message:
+          type: string
+          example: "Operation completed successfully"
+        id:
+          type: string
+          example: "alloc-xyz123"
+        trace_id:
+          type: string
+          example: "trace-abc123"
+
+    ErrorResponse:
+      type: object
+      required:
+        - code
+        - message
+        - trace_id
+      properties:
+        code:
+          type: string
+          example: "VALIDATION_ERROR"
+        message:
+          type: string
+          example: "Invalid request data"
+        details:
+          type: object
+          additionalProperties: true
+        trace_id:
+          type: string
+          example: "trace-abc123"
+
+  securitySchemes:
+    ApiKeyAuth:
+      type: apiKey
+      in: header
+      name: X-API-Key
+
+tags:
+  - name: Health
+    description: Health check and monitoring endpoints
+  - name: Monitoring
+    description: Metrics and observability endpoints
+  - name: Resources
+    description: Resource management operations
+  - name: Allocations
+    description: Resource allocation operations
+  - name: Analysis
+    description: LLM-powered system analysis

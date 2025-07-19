@@ -1,0 +1,65 @@
+# Local Development Configuration
+# Overrides for local development environment
+
+# Server Configuration
+port: 5000
+environment: development
+log_level: debug
+
+# Development-specific settings
+analysis_enabled: true
+analysis_interval: 30m  # More frequent analysis for testing
+
+# External Services
+# For local development, you can set the OpenAI key here or use environment variable
+# openai_key: "your-openai-api-key-here"
+
+# Rate Limiting (relaxed for development)
+rate_limiting:
+  enabled: false
+  requests_per_minute: 1000
+  burst_size: 100
+
+# Security (relaxed for local development)
+security:
+  enable_cors: true
+  allowed_origins: ["http://localhost:3000", "http://localhost:5000", "http://127.0.0.1:3000", "http://127.0.0.1:5000"]
+  allowed_methods: ["GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS"]
+  allowed_headers: ["Origin", "Content-Type", "Accept", "Authorization", "X-Trace-ID"]
+
+# Development Monitoring
+monitoring:
+  health_check_interval: 10s
+  metrics_retention: 6h
+  log_retention: 1d
+
+# Development Resource Constraints (more permissive)
+resource_constraints:
+  cpu:
+    min_capacity: 0.1
+    max_capacity: 32.0
+    default_unit: "cores"
+    valid_units: ["cores"]
+  memory:
+    min_capacity: 64  # Lower minimum for testing
+    max_capacity: 65536  # 64GB in MB
+    default_unit: "MB"
+    valid_units: ["MB", "GB"]
+  storage:
+    min_capacity: 1
+    max_capacity: 1024  # 1TB in GB for dev
+    default_unit: "GB"
+    valid_units: ["GB", "TB"]
+  network:
+    min_capacity: 1
+    max_capacity: 10000  # 10Gbps in Mbps for dev
+    default_unit: "Mbps"
+    valid_units: ["Mbps", "Gbps"]
+
+# Development Allocation Constraints
+allocation_constraints:
+  min_duration: 5m   # Shorter minimum for testing
+  max_duration: 12h  # Shorter maximum for dev
+  max_future_schedule: 72h  # 3 days for dev
+  priority_min: 1
+  priority_max: 10
