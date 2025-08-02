@@ -3,7 +3,7 @@ package storage
 import (
 	"context"
 
-	"github.com/yourorg/coopres-mvp/internal/models"
+	"github.com/yourorg/coopers-mvp/internal/models"
 )
 
 // Repository defines the interface for data persistence operations

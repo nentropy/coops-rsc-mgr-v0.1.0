@@ -5,10 +5,10 @@ import (
 	"strconv"
 
 	"github.com/gin-gonic/gin"
-	"github.com/yourorg/coopres-mvp/internal/models"
-	"github.com/yourorg/coopres-mvp/internal/services"
-	"github.com/yourorg/coopres-mvp/pkg/errors"
-	"github.com/yourorg/coopres-mvp/pkg/logger"
+	"github.com/yourorg/coopers-mvp/internal/models"
+	"github.com/yourorg/coopers-mvp/internal/services"
+	"github.com/yourorg/coopers-mvp/pkg/errors"
+	"github.com/yourorg/coopers-mvp/pkg/logger"
 )
 
 // AllocationHandler handles allocation-related HTTP requests

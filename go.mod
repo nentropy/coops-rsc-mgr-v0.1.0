@@ -1,4 +1,4 @@
-module github.com/yourorg/coopres-mvp
+module github.com/yourorg/coopers-mvp
 
 go 1.19
 

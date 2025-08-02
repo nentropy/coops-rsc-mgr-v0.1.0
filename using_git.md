@@ -133,10 +133,10 @@ git reset --hard HEAD~1
 
 ### Common Git Scenarios
 
-#### Scenario 1: Starting the Coopres Project
+#### Scenario 1: Starting the Coopers Project
 ```bash
 # Navigate to your project
-cd coopres-mvp
+cd coopers-mvp
 
 # Initialize Git
 git init
@@ -145,10 +145,10 @@ git init
 git add .
 
 # Make initial commit
-git commit -m "Initial commit: Coopres MVP with authentication"
+git commit -m "Initial commit: Coopers MVP with authentication"
 
 # Connect to GitHub (if you have a remote repo)
-git remote add origin https://github.com/yourusername/coopres-mvp.git
+git remote add origin https://github.com/yourusername/coopers-mvp.git
 git push -u origin main
 ```
 
@@ -560,7 +560,7 @@ Check for:
 ### Example: Complete Prompting Session
 
 ```
-👤 User: "I'm building a resource management API in Go (similar to the Coopres project we discussed). I need help implementing middleware for request logging. I'm new to Go but familiar with Java Spring's interceptors."
+👤 User: "I'm building a resource management API in Go (similar to the Coopers project we discussed). I need help implementing middleware for request logging. I'm new to Go but familiar with Java Spring's interceptors."
 
 🤖 Claude: [Explains middleware concept, provides implementation]
 
@@ -656,7 +656,7 @@ Code: [Relevant code snippets]
 ```
 
 ### Next Steps
-1. Practice Git with your Coopres project
+1. Practice Git with your Coopers project
 2. Set up a GitHub repository
 3. Use Claude to explain any Git concepts you don't understand
 4. Start with simple prompts and gradually increase complexity

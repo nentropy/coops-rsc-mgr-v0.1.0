@@ -5,7 +5,7 @@ import (
 	"time"
 
 	"github.com/gin-gonic/gin"
-	"github.com/yourorg/coopres-mvp/pkg/logger"
+	"github.com/yourorg/coopers-mvp/pkg/logger"
 )
 
 // HealthHandler handles health check endpoints

@@ -1,7 +1,7 @@
 # Go Learning Pathway - From Java to Go Mastery
 
 ## Overview
-This learning pathway is designed for developers with Java experience who want to understand Go through the Coopres MVP project. We'll progress from basic concepts to advanced patterns used in our resource management system.
+This learning pathway is designed for developers with Java experience who want to understand Go through the Coopers MVP project. We'll progress from basic concepts to advanced patterns used in our resource management system.
 
 ## Phase 1: Go Fundamentals (Java Developer Perspective)
 
@@ -10,7 +10,7 @@ This learning pathway is designed for developers with Java experience who want t
 
 ```bash
 # Initialize a new Go module
-go mod init github.com/yourorg/coopres-mvp
+go mod init github.com/yourorg/coopers-mvp
 
 # Add dependencies
 go get github.com/gin-gonic/gin
@@ -32,7 +32,7 @@ package models  // Package declaration (like Java package)
 import (
     "time"                          // Standard library
     "github.com/gin-gonic/gin"     // External dependency
-    "github.com/yourorg/coopres-mvp/pkg/logger"  // Internal package
+    "github.com/yourorg/coopers-mvp/pkg/logger"  // Internal package
 )
 ```
 
@@ -218,7 +218,7 @@ public void setPassword(String password) {
 }
 ```
 
-## Phase 3: Advanced Go Patterns Used in Coopres
+## Phase 3: Advanced Go Patterns Used in Coopers
 
 ### 3.1 Middleware Pattern
 **Go Concept**: HTTP middleware chain
@@ -332,14 +332,14 @@ func Load() (*Config, error) {
 ### 4.1 Build Process
 ```bash
 # Build for current platform
-go build -o coopres-mvp cmd/server/main.go
+go build -o coopers-mvp cmd/server/main.go
 
 # Cross-compilation (amazing feature!)
-GOOS=linux GOARCH=amd64 go build -o coopres-mvp-linux cmd/server/main.go
-GOOS=windows GOARCH=amd64 go build -o coopres-mvp.exe cmd/server/main.go
+GOOS=linux GOARCH=amd64 go build -o coopers-mvp-linux cmd/server/main.go
+GOOS=windows GOARCH=amd64 go build -o coopers-mvp.exe cmd/server/main.go
 
 # Build with optimizations
-go build -ldflags="-s -w" -o coopres-mvp cmd/server/main.go
+go build -ldflags="-s -w" -o coopers-mvp cmd/server/main.go
 ```
 
 **Java Comparison**:
@@ -349,7 +349,7 @@ javac *.java
 java -jar myapp.jar
 
 # Go creates single binary - no runtime needed!
-./coopres-mvp
+./coopers-mvp
 ```
 
 ### 4.2 Testing
@@ -442,7 +442,7 @@ go test -run TestCreateResource ./internal/handlers
 ## Next Steps
 
 1. **Practice**: Build a simple HTTP server
-2. **Experiment**: Add new endpoints to Coopres
+2. **Experiment**: Add new endpoints to Coopers
 3. **Extend**: Add database persistence
 4. **Scale**: Implement caching and optimization
 5. **Deploy**: Learn Docker and cloud deployment

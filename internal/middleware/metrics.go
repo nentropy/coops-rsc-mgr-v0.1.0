@@ -5,7 +5,7 @@ import (
         "time"
 
         "github.com/gin-gonic/gin"
-        "github.com/yourorg/coopres-mvp/pkg/metrics"
+        "github.com/yourorg/coopers-mvp/pkg/metrics"
 )
 
 // MetricsMiddleware creates a middleware for collecting HTTP metrics

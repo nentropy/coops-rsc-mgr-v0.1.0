@@ -14,15 +14,15 @@ import (
         "github.com/prometheus/client_golang/prometheus"
         "github.com/prometheus/client_golang/prometheus/promhttp"
 
-        "github.com/yourorg/coopres-mvp/internal/auth"
-        "github.com/yourorg/coopres-mvp/internal/config"
-        "github.com/yourorg/coopres-mvp/internal/handlers"
-        "github.com/yourorg/coopres-mvp/internal/middleware"
-        "github.com/yourorg/coopres-mvp/internal/models"
-        "github.com/yourorg/coopres-mvp/internal/services"
-        "github.com/yourorg/coopres-mvp/internal/storage"
-        "github.com/yourorg/coopres-mvp/pkg/logger"
-        "github.com/yourorg/coopres-mvp/pkg/metrics"
+        "github.com/yourorg/coopers-mvp/internal/auth"
+        "github.com/yourorg/coopers-mvp/internal/config"
+        "github.com/yourorg/coopers-mvp/internal/handlers"
+        "github.com/yourorg/coopers-mvp/internal/middleware"
+        "github.com/yourorg/coopers-mvp/internal/models"
+        "github.com/yourorg/coopers-mvp/internal/services"
+        "github.com/yourorg/coopers-mvp/internal/storage"
+        "github.com/yourorg/coopers-mvp/pkg/logger"
+        "github.com/yourorg/coopers-mvp/pkg/metrics"
 )
 
 func main() {
@@ -46,7 +46,7 @@ func main() {
         userRepo := storage.NewMemoryUserRepository(appLogger)
 
         // Initialize JWT service
-        jwtService := auth.NewJWTService(cfg.JWTSecret, cfg.AccessTokenTTL, cfg.RefreshTokenTTL, "coopres-mvp")
+        jwtService := auth.NewJWTService(cfg.JWTSecret, cfg.AccessTokenTTL, cfg.RefreshTokenTTL, "coopers-mvp")
 
         // Create default admin user if it doesn't exist
         if err := createDefaultAdminUser(userRepo, cfg, appLogger); err != nil {
@@ -126,7 +126,7 @@ func main() {
         // Root route for basic connectivity test
         router.GET("/", func(c *gin.Context) {
                 c.JSON(http.StatusOK, gin.H{
-                        "service": "Coopres MVP Resource Management System",
+                        "service": "Coopers MVP Resource Management System",
                         "version": cfg.Version,
                         "status": "running",
                         "endpoints": gin.H{

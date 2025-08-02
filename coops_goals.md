@@ -1,4 +1,4 @@
-# Coopres MVP - Architectural & Design Decisions
+# Coopers MVP - Architectural & Design Decisions
 
 ## Project Goals
 Build a comprehensive resource management system with:

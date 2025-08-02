@@ -1,11 +1,11 @@
-# Coopres MVP API Usage Guide
+# Coopers MVP API Usage Guide
 
-This guide provides comprehensive examples for using the Coopres MVP Resource Management System API.
+This guide provides comprehensive examples for using the Coopers MVP Resource Management System API.
 
 ## Base URL
 
 - **Local Development**: `http://localhost:8000`
-- **Production**: `https://api.coopres.com`
+- **Production**: `https://api.coopers.com`
 
 ## Authentication
 

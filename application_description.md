@@ -1,7 +1,7 @@
-# Coopres MVP - Simple Frontend Development Guide
+# Coopers MVP - Simple Frontend Development Guide
 
 ## Overview
-The Coopres MVP is a resource management API system built in Go. This guide shows how to create a simple Python frontend and test the authentication system using tools like Postman.
+The Coopers MVP is a resource management API system built in Go. This guide shows how to create a simple Python frontend and test the authentication system using tools like Postman.
 
 ## API Endpoints Summary
 
@@ -33,7 +33,7 @@ POST http://localhost:5000/auth/login
 Content-Type: application/json
 
 {
-  "email": "admin@coopres.local",
+  "email": "admin@coopers.local",
   "password": "admin123"
 }
 ```
@@ -98,12 +98,12 @@ def get_resources(token):
     return []
 
 def main():
-    st.title("Coopres Resource Manager")
+    st.title("Coopers Resource Manager")
     
     # Login section
     if "token" not in st.session_state:
         st.subheader("Login")
-        email = st.text_input("Email", value="admin@coopres.local")
+        email = st.text_input("Email", value="admin@coopers.local")
         password = st.text_input("Password", type="password", value="admin123")
         
         if st.button("Login"):

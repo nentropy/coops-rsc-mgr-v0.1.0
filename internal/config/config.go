@@ -76,7 +76,7 @@ func Load() (*Config, error) {
                 AccessTokenTTL:    15 * time.Minute,
                 RefreshTokenTTL:   24 * time.Hour * 7, // 7 days
                 AuthRequired:      false, // Allow unauthenticated access for MVP
-                DefaultAdminEmail: "admin@coopres.local",
+                DefaultAdminEmail: "admin@coopers.local",
                 DefaultAdminPass:  "admin123",
                 
                 // Rate limiting defaults

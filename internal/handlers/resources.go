@@ -6,10 +6,10 @@ import (
         "time"
 
         "github.com/gin-gonic/gin"
-        "github.com/yourorg/coopres-mvp/internal/models"
-        "github.com/yourorg/coopres-mvp/internal/storage"
-        "github.com/yourorg/coopres-mvp/pkg/errors"
-        "github.com/yourorg/coopres-mvp/pkg/logger"
+        "github.com/yourorg/coopers-mvp/internal/models"
+        "github.com/yourorg/coopers-mvp/internal/storage"
+        "github.com/yourorg/coopers-mvp/pkg/errors"
+        "github.com/yourorg/coopers-mvp/pkg/logger"
 )
 
 // ResourceHandler handles resource-related HTTP requests

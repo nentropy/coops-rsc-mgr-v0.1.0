@@ -1,4 +1,4 @@
-# Coopres MVP - Resource Management System
+# Coopers MVP - Resource Management System
 
 A comprehensive resource management system built in Go with JWT authentication, role-based access control, and intelligent resource allocation.
 
@@ -38,8 +38,8 @@ A comprehensive resource management system built in Go with JWT authentication, 
 
 1. Clone the repository:
 ```bash
-git clone https://github.com/yourorg/coopres-mvp.git
-cd coopres-mvp
+git clone https://github.com/yourorg/coopers-mvp.git
+cd coopers-mvp
 ```
 
 2. Install dependencies:
@@ -55,7 +55,7 @@ go run cmd/server/main.go
 The server will start on `http://localhost:5000`
 
 ### Default Admin Account
-- Email: `admin@coopres.local`
+- Email: `admin@coopers.local`
 - Password: `admin123`
 
 ## 📚 API Documentation
@@ -68,7 +68,7 @@ POST /auth/login
 Content-Type: application/json
 
 {
-  "email": "admin@coopres.local",
+  "email": "admin@coopers.local",
   "password": "admin123"
 }
 ```
@@ -81,7 +81,7 @@ Response:
   "expires_at": "2025-07-19T17:00:00Z",
   "user": {
     "id": "user-123",
-    "email": "admin@coopres.local",
+    "email": "admin@coopers.local",
     "role": "admin",
     "active": true
   }
@@ -237,10 +237,10 @@ The system exposes Prometheus metrics including:
 ### Building
 ```bash
 # Build for current platform
-go build -o coopres-mvp cmd/server/main.go
+go build -o coopers-mvp cmd/server/main.go
 
 # Cross-compilation for Linux
-GOOS=linux GOARCH=amd64 go build -o coopres-mvp-linux cmd/server/main.go
+GOOS=linux GOARCH=amd64 go build -o coopers-mvp-linux cmd/server/main.go
 ```
 
 ### Code Quality
@@ -265,22 +265,22 @@ COPY go.mod go.sum ./
 RUN go mod download
 
 COPY . .
-RUN go build -o coopres-mvp cmd/server/main.go
+RUN go build -o coopers-mvp cmd/server/main.go
 
 FROM alpine:latest
 RUN apk --no-cache add ca-certificates
 WORKDIR /root/
 
-COPY --from=builder /app/coopres-mvp .
+COPY --from=builder /app/coopers-mvp .
 COPY --from=builder /app/configs ./configs
 
-CMD ["./coopres-mvp"]
+CMD ["./coopers-mvp"]
 ```
 
 Build and run:
 ```bash
-docker build -t coopres-mvp .
-docker run -p 5000:5000 coopres-mvp
+docker build -t coopers-mvp .
+docker run -p 5000:5000 coopers-mvp
 ```
 
 ## 🚀 Deployment Options
@@ -332,7 +332,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 If you encounter any issues or have questions:
 
 1. Check the [documentation](docs/) for common solutions
-2. Search existing [issues](https://github.com/yourorg/coopres-mvp/issues)
+2. Search existing [issues](https://github.com/yourorg/coopers-mvp/issues)
 3. Create a new issue with detailed information
 4. Join our community discussions
 
@@ -350,4 +350,4 @@ If you encounter any issues or have questions:
 
 **Built with ❤️ in Go**
 
-*Coopres MVP - Empowering efficient resource management for modern infrastructure*
+*Coopers MVP - Empowering efficient resource management for modern infrastructure*

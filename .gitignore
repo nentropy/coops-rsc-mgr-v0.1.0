@@ -20,10 +20,10 @@ go.work
 # Build artifacts
 /bin/
 /dist/
-coopres-mvp
-coopres-mvp-linux
-coopres-mvp-windows
-coopres-mvp.exe
+coopers-mvp
+coopers-mvp-linux
+coopers-mvp-windows
+coopers-mvp.exe
 
 # Configuration files with secrets
 configs/production.yaml

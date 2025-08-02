@@ -1,6 +1,6 @@
 openapi: 3.0.3
 info:
-  title: Coopres MVP - Resource Management System
+  title: Coopers MVP - Resource Management System
   description: |
     A comprehensive resource management system with allocation scheduling, 
     LLM-powered analysis, and observability features.
@@ -14,8 +14,8 @@ info:
     - Structured error handling with trace IDs
   version: 1.0.0
   contact:
-    name: Coopres Team
-    email: support@coopres.com
+    name: Coopers Team
+    email: support@coopers.com
   license:
     name: MIT
     url: https://opensource.org/licenses/MIT
@@ -23,7 +23,7 @@ info:
 servers:
   - url: http://localhost:8000
     description: Local development server
-  - url: https://api.coopres.com
+  - url: https://api.coopers.com
     description: Production server
 
 paths:

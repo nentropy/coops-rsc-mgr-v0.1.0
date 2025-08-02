@@ -8,9 +8,9 @@ import (
         "time"
 
         "github.com/gin-gonic/gin"
-        "github.com/yourorg/coopres-mvp/internal/models"
-        "github.com/yourorg/coopres-mvp/pkg/errors"
-        "github.com/yourorg/coopres-mvp/pkg/logger"
+        "github.com/yourorg/coopers-mvp/internal/models"
+        "github.com/yourorg/coopers-mvp/pkg/errors"
+        "github.com/yourorg/coopers-mvp/pkg/logger"
 )
 
 // RateLimitConfig holds the configuration for rate limiting

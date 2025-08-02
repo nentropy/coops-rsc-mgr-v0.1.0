@@ -1,4 +1,4 @@
-# Coopres MVP Configuration File
+# Coopers MVP Configuration File
 
 # Server configuration
 port: 5000
@@ -23,11 +23,11 @@ metrics_enabled: true
 metrics_path: "/metrics"
 
 # Authentication configuration
-jwt_secret: "coopres-mvp-secret-key-change-in-production"
+jwt_secret: "coopers-mvp-secret-key-change-in-production"
 access_token_ttl: 15m
 refresh_token_ttl: 168h  # 7 days
 auth_required: false  # Set to true to require authentication for all API endpoints
-default_admin_email: "admin@coopres.local"
+default_admin_email: "admin@coopers.local"
 default_admin_password: "admin123"
 
 # Rate limiting configuration

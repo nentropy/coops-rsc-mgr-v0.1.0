@@ -1,7 +1,7 @@
 # Unit Testing Guide for Go Applications
 
 ## Overview
-This guide explains unit testing in Go using the Coopres MVP project as examples. Go has excellent built-in testing support with the `testing` package.
+This guide explains unit testing in Go using the Coopers MVP project as examples. Go has excellent built-in testing support with the `testing` package.
 
 ## Basic Testing Concepts
 
@@ -30,7 +30,7 @@ go test -run TestCreateResource
 go test -cover ./...
 ```
 
-## Test Categories in Coopres
+## Test Categories in Coopers
 
 ### 1. Model/Struct Tests
 Test data structures and their methods

@@ -10,7 +10,7 @@ import (
 	"time"
 
 	"github.com/sashabaranov/go-openai"
-	"github.com/yourorg/coopres-mvp/pkg/logger"
+	"github.com/yourorg/coopers-mvp/pkg/logger"
 )
 
 // AnalysisService handles LLM-powered system analysis
@@ -123,7 +123,7 @@ Please provide structured, data-driven analysis with specific recommendations.`,
 	report := s.buildAnalysisReport(systemMetrics, analysisContent)
 	
 	// Save the analysis report
-	filename := fmt.Sprintf("%s-coopres-mvp-%s.json", 
+	filename := fmt.Sprintf("%s-coopers-mvp-%s.json", 
 		time.Now().Format("20060102-150405"), s.version)
 	
 	if err := s.saveAnalysis(filename, report); err != nil {
@@ -199,7 +199,7 @@ func (s *AnalysisService) buildAnalysisReport(metrics map[string]interface{}, an
 	report := &AnalysisReport{
 		Timestamp: now.Format(time.RFC3339),
 		Version:   s.version,
-		Project:   "coopres-mvp",
+		Project:   "coopers-mvp",
 		Metrics:   metrics,
 		Analysis:  analysisContent,
 	}

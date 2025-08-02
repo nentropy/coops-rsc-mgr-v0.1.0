@@ -1,9 +1,9 @@
-# Coopres MVP: Resource Management System
+# Coopers MVP: Resource Management System
 
 ## MVP Project Structure
 
 ```
-coopres-mvp/
+coopers-mvp/
 ├── cmd/
 │   └── server/
 │       └── main.go              # Single binary approach
@@ -85,7 +85,7 @@ coopres-mvp/
 **VR-04: LLM Analysis Integration**
 
 - Generate functionality analysis reports using OpenAI API
-- Save reports as `{datetime}-coopres-mvp-{version}.json`
+- Save reports as `{datetime}-coopers-mvp-{version}.json`
 - Analyze resource allocation patterns and system behavior
 - Provide recommendations for optimization and scaling
 
@@ -94,7 +94,7 @@ coopres-mvp/
 ### 1. Initialize Go Module and Dependencies
 
 ```bash
-go mod init github.com/yourorg/coopres-mvp
+go mod init github.com/yourorg/coopers-mvp
 go get github.com/gin-gonic/gin
 go get github.com/go-playground/validator/v10
 go get github.com/prometheus/client_golang/prometheus
@@ -194,7 +194,7 @@ import "github.com/prometheus/client_golang/prometheus"
 var (
     RequestsTotal = prometheus.NewCounterVec(
         prometheus.CounterOpts{
-            Name: "coopres_requests_total",
+            Name: "coopers_requests_total",
             Help: "Total number of HTTP requests",
         },
         []string{"method", "endpoint", "status"},
@@ -202,7 +202,7 @@ var (
     
     AllocationDuration = prometheus.NewHistogramVec(
         prometheus.HistogramOpts{
-            Name: "coopres_allocation_duration_seconds",
+            Name: "coopers_allocation_duration_seconds",
             Help: "Time spent on resource allocation",
         },
         []string{"resource_type"},
@@ -210,7 +210,7 @@ var (
     
     ResourcesAvailable = prometheus.NewGaugeVec(
         prometheus.GaugeOpts{
-            Name: "coopres_resources_available",
+            Name: "coopers_resources_available",
             Help: "Number of available resources by type",
         },
         []string{"type"},
@@ -361,13 +361,13 @@ func (s *AnalysisService) GenerateAnalysis(ctx context.Context, systemMetrics ma
     analysis := map[string]interface{}{
         "timestamp": time.Now().Format("2006-01-02T15:04:05Z07:00"),
         "version": s.version,
-        "project": "coopres-mvp",
+        "project": "coopers-mvp",
         "metrics": systemMetrics,
         "analysis": resp.Choices[0].Message.Content,
         "recommendations": s.extractRecommendations(resp.Choices[0].Message.Content),
     }
     
-    filename := fmt.Sprintf("%s-coopres-mvp-%s.json", 
+    filename := fmt.Sprintf("%s-coopers-mvp-%s.json", 
         time.Now().Format("20060102-150405"), s.version)
     
     return s.saveAnalysis(filename, analysis)
@@ -461,10 +461,10 @@ Create `scripts/build.sh`:
 #!/bin/bash
 set -e
 
-echo "Building Coopres MVP..."
+echo "Building Coopers MVP..."
 go mod tidy
-go build -o bin/coopres-mvp ./cmd/server
-echo "Build complete: bin/coopres-mvp"
+go build -o bin/coopers-mvp ./cmd/server
+echo "Build complete: bin/coopers-mvp"
 ```
 
 Create `scripts/run-local.sh`:
@@ -473,10 +473,10 @@ Create `scripts/run-local.sh`:
 #!/bin/bash
 set -e
 
-echo "Starting Coopres MVP locally..."
+echo "Starting Coopers MVP locally..."
 export COOPRES_LOG_LEVEL=debug
 export COOPRES_PORT=8080
-./bin/coopres-mvp
+./bin/coopers-mvp
 ```
 
 ### 12. Create Analysis Trigger Script
@@ -559,15 +559,15 @@ WORKDIR /app
 COPY go.mod go.sum ./
 RUN go mod download
 COPY . .
-RUN CGO_ENABLED=0 GOOS=linux go build -o coopres-mvp ./cmd/server
+RUN CGO_ENABLED=0 GOOS=linux go build -o coopers-mvp ./cmd/server
 
 FROM alpine:latest
 RUN apk --no-cache add ca-certificates
 WORKDIR /root/
-COPY --from=builder /app/coopres-mvp .
+COPY --from=builder /app/coopers-mvp .
 COPY --from=builder /app/configs ./configs
 EXPOSE 8080
-CMD ["./coopres-mvp"]
+CMD ["./coopers-mvp"]
 ```
 
 ## 15. Create Makefile for Automation
@@ -578,7 +578,7 @@ Create `Makefile`:
 .PHONY: build test run docker clean analyze
 
 VERSION ?= mvp-0.1.0
-BINARY_NAME = coopres-mvp
+BINARY_NAME = coopers-mvp
 
 build:
 	@echo "Building $(BINARY_NAME)..."
@@ -599,11 +599,11 @@ run: build
 
 docker-build:
 	@echo "Building Docker image..."
-	@docker build -f docker/Dockerfile -t coopres-mvp:$(VERSION) .
+	@docker build -f docker/Dockerfile -t coopers-mvp:$(VERSION) .
 
 docker-run: docker-build
 	@echo "Running Docker container..."
-	@docker run -p 8080:8080 -e COOPRES_LOG_LEVEL=debug coopres-mvp:$(VERSION)
+	@docker run -p 8080:8080 -e COOPRES_LOG_LEVEL=debug coopers-mvp:$(VERSION)
 
 analyze:
 	@echo "Triggering analysis..."
@@ -613,7 +613,7 @@ clean:
 	@echo "Cleaning up..."
 	@rm -rf bin/
 	@rm -f coverage.out coverage.html
-	@docker rmi coopres-mvp:$(VERSION) || true
+	@docker rmi coopers-mvp:$(VERSION) || true
 
 setup:
 	@echo "Setting up development environment..."
@@ -644,7 +644,7 @@ deps:
 Create `docs/api-usage.md`:
 
 ```markdown
-# Coopres MVP API Usage
+# Coopers MVP API Usage
 
 ## Base URL
 ```
@@ -724,7 +724,7 @@ import (
     "testing"
     
     "github.com/stretchr/testify/assert"
-    "github.com/yourorg/coopres-mvp/internal/models"
+    "github.com/yourorg/coopers-mvp/internal/models"
 )
 
 func TestResourceCreation(t *testing.T) {
@@ -850,7 +850,7 @@ Create `scripts/init-project.sh`:
 #!/bin/bash
 set -e
 
-echo "Initializing Coopres MVP project..."
+echo "Initializing Coopers MVP project..."
 
 # Create directory structure
 mkdir -p analysis logs bin

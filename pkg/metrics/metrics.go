@@ -9,7 +9,7 @@ var (
 	// RequestsTotal counts the total number of HTTP requests
 	RequestsTotal = prometheus.NewCounterVec(
 		prometheus.CounterOpts{
-			Name: "coopres_requests_total",
+			Name: "coopers_requests_total",
 			Help: "Total number of HTTP requests",
 		},
 		[]string{"method", "endpoint", "status"},
@@ -18,7 +18,7 @@ var (
 	// AllocationDuration tracks time spent on resource allocation operations
 	AllocationDuration = prometheus.NewHistogramVec(
 		prometheus.HistogramOpts{
-			Name:    "coopres_allocation_duration_seconds",
+			Name:    "coopers_allocation_duration_seconds",
 			Help:    "Time spent on resource allocation operations",
 			Buckets: prometheus.DefBuckets,
 		},
@@ -28,7 +28,7 @@ var (
 	// ResourcesAvailable tracks the number of available resources by type
 	ResourcesAvailable = prometheus.NewGaugeVec(
 		prometheus.GaugeOpts{
-			Name: "coopres_resources_available",
+			Name: "coopers_resources_available",
 			Help: "Number of available resources by type",
 		},
 		[]string{"type"},
@@ -37,7 +37,7 @@ var (
 	// ResourcesTotal tracks the total number of resources by type and status
 	ResourcesTotal = prometheus.NewGaugeVec(
 		prometheus.GaugeOpts{
-			Name: "coopres_resources_total",
+			Name: "coopers_resources_total",
 			Help: "Total number of resources by type and status",
 		},
 		[]string{"type", "status"},
@@ -46,7 +46,7 @@ var (
 	// AllocationsActive tracks the number of active allocations
 	AllocationsActive = prometheus.NewGaugeVec(
 		prometheus.GaugeOpts{
-			Name: "coopres_allocations_active",
+			Name: "coopers_allocations_active",
 			Help: "Number of active allocations by resource type",
 		},
 		[]string{"resource_type"},
@@ -55,7 +55,7 @@ var (
 	// AllocationErrors counts allocation errors by type
 	AllocationErrors = prometheus.NewCounterVec(
 		prometheus.CounterOpts{
-			Name: "coopres_allocation_errors_total",
+			Name: "coopers_allocation_errors_total",
 			Help: "Total number of allocation errors by error type",
 		},
 		[]string{"error_type"},
@@ -64,7 +64,7 @@ var (
 	// SystemUptime tracks system uptime
 	SystemUptime = prometheus.NewGaugeVec(
 		prometheus.GaugeOpts{
-			Name: "coopres_system_uptime_seconds",
+			Name: "coopers_system_uptime_seconds",
 			Help: "System uptime in seconds",
 		},
 		[]string{"version"},

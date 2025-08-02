@@ -9,12 +9,12 @@ import (
 
         "github.com/gin-gonic/gin"
         "github.com/go-playground/validator/v10"
-        "github.com/yourorg/coopres-mvp/internal/auth"
-        "github.com/yourorg/coopres-mvp/internal/middleware"
-        "github.com/yourorg/coopres-mvp/internal/models"
-        "github.com/yourorg/coopres-mvp/internal/storage"
-        "github.com/yourorg/coopres-mvp/pkg/errors"
-        "github.com/yourorg/coopres-mvp/pkg/logger"
+        "github.com/yourorg/coopers-mvp/internal/auth"
+        "github.com/yourorg/coopers-mvp/internal/middleware"
+        "github.com/yourorg/coopers-mvp/internal/models"
+        "github.com/yourorg/coopers-mvp/internal/storage"
+        "github.com/yourorg/coopers-mvp/pkg/errors"
+        "github.com/yourorg/coopers-mvp/pkg/logger"
 )
 
 // AuthHandler handles authentication-related HTTP requests

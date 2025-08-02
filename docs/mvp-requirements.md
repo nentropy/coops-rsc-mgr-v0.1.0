@@ -1,8 +1,8 @@
-# Coopres MVP: Resource Management System Requirements
+# Coopers MVP: Resource Management System Requirements
 
 ## Overview
 
-The Coopres MVP is a comprehensive resource management system designed to handle resource allocation, scheduling, and system analysis with modern observability features. This document outlines the functional and non-functional requirements for the MVP release.
+The Coopers MVP is a comprehensive resource management system designed to handle resource allocation, scheduling, and system analysis with modern observability features. This document outlines the functional and non-functional requirements for the MVP release.
 
 ## Functional Requirements
 

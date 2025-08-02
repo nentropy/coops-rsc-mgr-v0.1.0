@@ -5,8 +5,8 @@ import (
 	"runtime/debug"
 
 	"github.com/gin-gonic/gin"
-	"github.com/yourorg/coopres-mvp/pkg/errors"
-	"github.com/yourorg/coopres-mvp/pkg/logger"
+	"github.com/yourorg/coopers-mvp/pkg/errors"
+	"github.com/yourorg/coopers-mvp/pkg/logger"
 )
 
 // RecoveryMiddleware creates a middleware that recovers from panics

@@ -1,12 +1,12 @@
 #!/bin/bash
 
-# Coopres MVP Local Development Script
+# Coopers MVP Local Development Script
 # Runs the application locally with development configuration
 
 set -e
 
 # Configuration
-APP_NAME="coopres-mvp"
+APP_NAME="coopers-mvp"
 CONFIG_FILE="configs/local.yaml"
 LOG_LEVEL="debug"
 PORT="8000"

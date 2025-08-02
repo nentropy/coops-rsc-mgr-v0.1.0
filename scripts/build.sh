@@ -1,12 +1,12 @@
 #!/bin/bash
 
-# Coopres MVP Build Script
+# Coopers MVP Build Script
 # Builds the application binary with proper versioning and optimization
 
 set -e
 
 # Configuration
-APP_NAME="coopres-mvp"
+APP_NAME="coopers-mvp"
 BUILD_DIR="./build"
 VERSION=${VERSION:-"1.0.0"}
 GIT_COMMIT=${GIT_COMMIT:-$(git rev-parse --short HEAD 2>/dev/null || echo "unknown")}

@@ -6,8 +6,8 @@ import (
         "sync"
         "time"
 
-        "github.com/yourorg/coopres-mvp/internal/models"
-        "github.com/yourorg/coopres-mvp/pkg/logger"
+        "github.com/yourorg/coopers-mvp/internal/models"
+        "github.com/yourorg/coopers-mvp/pkg/logger"
 )
 
 var (

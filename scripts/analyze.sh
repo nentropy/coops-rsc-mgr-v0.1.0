@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# Coopres MVP Analysis Script
+# Coopers MVP Analysis Script
 # Triggers system analysis and manages analysis reports
 
 set -e
@@ -284,7 +284,7 @@ get_status() {
 
 # Show help
 show_help() {
-    echo "Coopres MVP Analysis Script"
+    echo "Coopers MVP Analysis Script"
     echo
     echo "Usage: $0 [COMMAND] [OPTIONS]"
     echo

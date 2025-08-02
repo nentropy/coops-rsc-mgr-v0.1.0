@@ -1,8 +1,8 @@
-# Coopres MVP Resource Management System
+# Coopers MVP Resource Management System
 
 ## Overview
 
-The Coopres MVP is a comprehensive resource management system built in Go that provides CRUD operations for computing resources (CPU, memory, storage, network), smart allocation scheduling with conflict detection, and LLM-powered system analysis. The system now includes comprehensive JWT-based authentication with role-based access control and API rate limiting for enterprise-grade security and performance management.
+The Coopers MVP is a comprehensive resource management system built in Go that provides CRUD operations for computing resources (CPU, memory, storage, network), smart allocation scheduling with conflict detection, and LLM-powered system analysis. The system now includes comprehensive JWT-based authentication with role-based access control and API rate limiting for enterprise-grade security and performance management.
 
 ## User Preferences
 
@@ -47,7 +47,7 @@ Preferred communication style: Simple, everyday language.
 
 ✅ **Server Status**
 - Server successfully running on port 5000
-- Default admin user created: admin@coopres.local / admin123
+- Default admin user created: admin@coopers.local / admin123
 - All authentication endpoints operational
 - Rate limiting middleware active and functional
 

@@ -8,7 +8,7 @@ import (
 	"time"
 
 	"github.com/golang-jwt/jwt/v5"
-	"github.com/yourorg/coopres-mvp/internal/models"
+	"github.com/yourorg/coopers-mvp/internal/models"
 )
 
 var (
