@@ -1,0 +1,165 @@
+# Binaries for programs and plugins
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# Test binary, built with `go test -c`
+*.test
+
+# Output of the go coverage tool, specifically when used with LiteIDE
+*.out
+
+# Dependency directories (remove the comment below to include it)
+# vendor/
+
+# Go workspace file
+go.work
+
+# Build artifacts
+/bin/
+/dist/
+coopres-mvp
+coopres-mvp-linux
+coopres-mvp-windows
+coopres-mvp.exe
+
+# Configuration files with secrets
+configs/production.yaml
+configs/staging.yaml
+.env
+.env.local
+.env.production
+.env.staging
+
+# Logs
+*.log
+logs/
+/analysis/*.json
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Test coverage
+coverage.out
+coverage.html
+coverage.txt
+
+# Air live reload
+tmp/
+
+# Database files (if using SQLite for development)
+*.db
+*.sqlite
+*.sqlite3
+
+# Temporary files
+*.tmp
+*.temp
+
+# Documentation build artifacts
+/docs/_build/
+/docs/site/
+
+# Docker
+.dockerignore
+
+# Kubernetes
+*.kubeconfig
+
+# Terraform
+*.tfstate
+*.tfstate.*
+.terraform/
+.terraform.lock.hcl
+
+# Local development
+.local/
+local.yaml
+
+# Backup files
+*.bak
+*.backup
+
+# Profiling data
+*.prof
+*.pprof
+
+# Security scanner results
+.snyk
+gosec-report.json
+
+# Dependency management
+vendor/
+Gopkg.lock
+
+# JetBrains IDEs
+.idea/
+*.iml
+*.iws
+
+# Visual Studio Code
+.vscode/
+*.code-workspace
+
+# Vim
+*.swp
+*.swo
+
+# Emacs
+*~
+\#*\#
+/.emacs.desktop
+/.emacs.desktop.lock
+*.elc
+auto-save-list
+tramp
+.\#*
+
+# MacOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Linux
+*~
+
+# Archives
+*.7z
+*.dmg
+*.gz
+*.iso
+*.jar
+*.rar
+*.tar
+*.zip
+
+# Personal notes and TODO files
+TODO.md
+NOTES.md
+.notes/
+personal/
+
+# Local configuration overrides
+config.local.yaml
+*.local.yaml
