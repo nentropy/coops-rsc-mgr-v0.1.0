@@ -18,6 +18,7 @@ Preferred communication style: Simple, everyday language.
 - Created educational test files with heavy commenting for novice programmers
 - Added advanced questions and deployment suggestions (`AdvancedAndWishes.md`)
 - Complete README.md with installation, usage, and deployment instructions
+- Beginner's guide to Git version control and Claude 4.0 prompting (`using_git.md`)
 - Proper .gitignore for Go projects
 
 ✅ **Authentication System Implementation** 
